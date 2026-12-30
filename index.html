@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omah Service — Solusi Service Elektronik Anda</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans untuk tampilan modern & bersih -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome 6 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* =========================================================
+           PALET WARNA KONSISTEN (Color Hunt Palette)
+           Primary Navy Blue: #313c6e
+           Secondary Mint/Teal: #87ceb4
+           Accent Soft Gold/Yellow: #f9e49f
+           Background Cream/Light Yellow: #fff0cd
+        ========================================================= */
+        :root {
+            --os-navy: #313c6e;
+            --os-navy-dark: #232c54;
+            --os-mint: #87ceb4;
+            --os-mint-dark: #5fb898;
+            --os-gold: #f9e49f;
+            --os-cream: #fff0cd;
+            --os-cream-soft: #fff8e6;
+            --os-white: #ffffff;
+            --os-text: #2a3142;
+            --os-muted: #5d667b;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--os-text);
+            background-color: var(--os-white);
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar-os {
+            background-color: var(--os-navy);
+            box-shadow: 0 4px 20px rgba(49, 60, 110, 0.15);
+            padding: 0.85rem 0;
+        }
+
+        .navbar-brand-os {
+            font-weight: 800;
+            font-size: 1.35rem;
+            color: var(--os-white) !important;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .brand-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--os-mint);
+            color: var(--os-navy);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar-os .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 500;
+            padding: 0.5rem 0.95rem !important;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+        }
+
+        .navbar-os .nav-link:hover {
+            color: var(--os-gold) !important;
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-nav-wa {
+            background-color: var(--os-mint);
+            color: var(--os-navy) !important;
+            font-weight: 700 !important;
+            border-radius: 50px !important;
+            padding: 0.5rem 1.25rem !important;
+            border: none;
+            transition: all 0.25s ease;
+        }
+
+        .btn-nav-wa:hover {
+            background-color: var(--os-gold);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--os-navy) 0%, #3d4b88 65%, #2b3666 100%);
+            color: var(--os-white);
+            padding: 4.5rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            background: rgba(135, 206, 180, 0.14);
+            top: -120px;
+            right: -80px;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: rgba(249, 228, 159, 0.18);
+            border: 1px solid var(--os-gold);
+            color: var(--os-gold);
+            padding: 0.45rem 1rem;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-title {
+            font-weight: 800;
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            line-height: 1.18;
+            margin-bottom: 1rem;
+        }
+
+        .hero-title span {
+            color: var(--os-mint);
+        }
+
+        .hero-subtitle {
+            font-size: 1.08rem;
+            color: rgba(255, 255, 255, 0.88);
+            line-height: 1.65;
+            margin-bottom: 1.75rem;
+        }
+
+        .btn-os-primary {
+            background-color: var(--os-navy);
+            color: var(--os-white);
+            font-weight: 700;
+            border-radius: 12px;
+            padding: 0.78rem 1.5rem;
+            border: 2px solid var(--os-navy);
+            transition: all 0.25s ease;
+        }
+
+        .btn-os-primary:hover {
+            background-color: var(--os-navy-dark);
+            border-color: var(--os-navy-dark);
+            color: var(--os-white);
+            transform: translateY(-2px);
+        }
+
+        .btn-os-mint {
+            background-color: var(--os-mint);
+            color: var(--os-navy);
+            font-weight: 700;
+            border-radius: 12px;
+            padding: 0.78rem 1.5rem;
+            border: 2px solid var(--os-mint);
+            transition: all 0.25s ease;
+        }
+
+        .btn-os-mint:hover {
+            background-color: var(--os-gold);
+            border-color: var(--os-gold);
+            color: var(--os-navy);
+            transform: translateY(-2px);
+        }
+
+        .btn-os-outline-light {
+            border: 2px solid rgba(255, 255, 255, 0.65);
+            color: var(--os-white);
+            font-weight: 600;
+            border-radius: 12px;
+            padding: 0.78rem 1.5rem;
+            transition: all 0.25s ease;
+        }
+
+        .btn-os-outline-light:hover {
+            background-color: var(--os-white);
+            color: var(--os-navy);
+        }
+
+        .hero-feature-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 16px;
+            padding: 1.15rem;
+            height: 100%;
+            transition: transform 0.25s ease;
+        }
+
+        .hero-feature-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--os-mint);
+        }
+
+        .hero-feature-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background-color: var(--os-mint);
+            color: var(--os-navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Info Banner Garansi */
+        .info-strip {
+            background-color: var(--os-gold);
+            color: var(--os-navy);
+            padding: 0.9rem 0;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-bottom: 2px solid rgba(49, 60, 110, 0.08);
+        }
+
+        /* Section Styles */
+        .section-padding {
+            padding: 4.5rem 0;
+        }
+
+        .bg-cream {
+            background-color: var(--os-cream);
+        }
+
+        .bg-cream-soft {
+            background-color: var(--os-cream-soft);
+        }
+
+        .section-label {
+            display: inline-block;
+            background-color: var(--os-mint);
+            color: var(--os-navy);
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            color: var(--os-navy);
+            font-weight: 800;
+            font-size: clamp(1.65rem, 3vw, 2.25rem);
+            margin-bottom: 0.65rem;
+        }
+
+        .section-desc {
+            color: var(--os-muted);
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        /* Category Cards (Interactive) */
+        .category-card {
+            background-color: var(--os-white);
+            border: 2px solid rgba(49, 60, 110, 0.08);
+            border-radius: 20px;
+            padding: 1.75rem 1.5rem;
+            height: 100%;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 8px 24px rgba(49, 60, 110, 0.05);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--os-mint);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--os-mint);
+            box-shadow: 0 14px 30px rgba(49, 60, 110, 0.12);
+        }
+
+        .category-card:hover::before,
+        .category-card.active::before {
+            transform: scaleX(1);
+        }
+
+        .category-card.active {
+            border-color: var(--os-navy);
+            background-color: #f4fbf8;
+        }
+
+        .cat-icon-circle {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            background-color: var(--os-navy);
+            color: var(--os-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.65rem;
+            margin-bottom: 1.15rem;
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover .cat-icon-circle {
+            background-color: var(--os-mint);
+            color: var(--os-navy);
+            transform: rotate(-5deg) scale(1.05);
+        }
+
+        .cat-title {
+            color: var(--os-navy);
+            font-weight: 800;
+            font-size: 1.15rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .cat-count {
+            display: inline-block;
+            background-color: var(--os-gold);
+            color: var(--os-navy);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+        }
+
+        /* Service Detail View */
+        .service-detail-panel {
+            background-color: var(--os-white);
+            border: 2px solid var(--os-mint);
+            border-radius: 22px;
+            padding: 2rem;
+            box-shadow: 0 15px 40px rgba(49, 60, 110, 0.1);
+            animation: fadeInUp 0.35s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-item-row {
+            background-color: #fafbff;
+            border: 1px solid rgba(49, 60, 110, 0.08);
+            border-radius: 14px;
+            padding: 1rem 1.25rem;
+            transition: all 0.2s ease;
+        }
+
+        .service-item-row:hover {
+            border-color: var(--os-mint);
+            background-color: #f3fbf8;
+            transform: translateX(3px);
+        }
+
+        /* Service Card Grid (Baru) */
+        .service-grid-card {
+            background-color: #ffffff;
+            border: 1.5px solid rgba(49, 60, 110, 0.1);
+            border-radius: 16px;
+            padding: 1.25rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 18px rgba(49, 60, 110, 0.04);
+        }
+
+        .service-grid-card:hover {
+            border-color: var(--os-mint);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 26px rgba(49, 60, 110, 0.1);
+        }
+
+        .search-service-input {
+            border-radius: 12px;
+            padding: 0.7rem 1rem 0.7rem 2.75rem;
+            border: 2px solid rgba(49, 60, 110, 0.14);
+            background-color: #fafbff;
+        }
+
+        .search-service-wrapper {
+            position: relative;
+        }
+
+        .search-service-wrapper i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--os-navy);
+            opacity: 0.65;
+        }
+
+        .btn-add-nota {
+            background-color: var(--os-navy);
+            color: var(--os-white);
+            font-weight: 700;
+            font-size: 0.84rem;
+            border-radius: 10px;
+            padding: 0.45rem 0.85rem;
+            border: none;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-add-nota:hover {
+            background-color: var(--os-navy-dark);
+            color: var(--os-white);
+            transform: translateY(-1px);
+        }
+
+        /* Nota / Invoice Section */
+        .nota-paper {
+            background-color: var(--os-white);
+            border: 2px solid var(--os-navy);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 16px 40px rgba(49, 60, 110, 0.08);
+        }
+
+        .nota-header {
+            border-bottom: 2px dashed rgba(49, 60, 110, 0.2);
+            padding-bottom: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .nota-table th {
+            background-color: var(--os-navy);
+            color: var(--os-white);
+            font-weight: 600;
+            font-size: 0.86rem;
+            border: none;
+        }
+
+        .nota-table td {
+            vertical-align: middle;
+            font-size: 0.9rem;
+        }
+
+        .nota-total-panel {
+            background-color: var(--os-cream-soft);
+            border: 1.5px solid var(--os-gold);
+            border-radius: 14px;
+            padding: 1.25rem;
+        }
+
+        .price-badge {
+            background-color: var(--os-gold);
+            color: var(--os-navy);
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 0.4rem 0.85rem;
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+
+        .price-badge-free {
+            background-color: var(--os-mint);
+            color: var(--os-navy);
+        }
+
+        .btn-wa-item {
+            background-color: #25d366;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border-radius: 10px;
+            padding: 0.45rem 0.95rem;
+            border: none;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-wa-item:hover {
+            background-color: #1da851;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Simulasi Harga Card */
+        .simulasi-card {
+            background-color: var(--os-white);
+            border-radius: 24px;
+            box-shadow: 0 18px 45px rgba(49, 60, 110, 0.1);
+            overflow: hidden;
+            border: 2px solid rgba(49, 60, 110, 0.08);
+        }
+
+        .simulasi-result-box {
+            background: linear-gradient(145deg, var(--os-navy) 0%, #242e57 100%);
+            color: var(--os-white);
+            padding: 2rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .result-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+        }
+
+        .result-total-box {
+            background-color: rgba(249, 228, 159, 0.15);
+            border: 1.5px solid var(--os-gold);
+            border-radius: 14px;
+            padding: 1rem 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--os-mint);
+            box-shadow: 0 0 0 0.25rem rgba(135, 206, 180, 0.3);
+        }
+
+        /* Toggle Option Cards */
+        .option-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 0.9rem 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background-color: var(--os-white);
+        }
+
+        .option-card:hover {
+            border-color: var(--os-mint);
+        }
+
+        .option-card.selected {
+            border-color: var(--os-navy);
+            background-color: #f3fbf8;
+        }
+
+        /* Ketentuan Cards */
+        .ketentuan-card {
+            background-color: var(--os-white);
+            border-radius: 18px;
+            padding: 1.5rem;
+            border-left: 5px solid var(--os-mint);
+            box-shadow: 0 6px 20px rgba(49, 60, 110, 0.06);
+            height: 100%;
+        }
+
+        .ketentuan-card.highlight {
+            background-color: var(--os-gold);
+            border-left-color: var(--os-navy);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--os-navy);
+            color: rgba(255, 255, 255, 0.88);
+            padding: 3.5rem 0 1.75rem;
+        }
+
+        /* Floating WhatsApp Button */
+        .floating-wa {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1050;
+            background-color: #25d366;
+            color: #ffffff;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            animation: pulse-wa 2s infinite;
+        }
+
+        .floating-wa:hover {
+            background-color: #1da851;
+            color: #ffffff;
+            transform: scale(1.08);
+            animation: none;
+        }
+
+        @keyframes pulse-wa {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.65);
+            }
+            70% {
+                box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        .floating-wa-tooltip {
+            position: fixed;
+            bottom: 36px;
+            right: 96px;
+            z-index: 1049;
+            background-color: var(--os-navy);
+            color: var(--os-white);
+            padding: 0.45rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(49, 60, 110, 0.25);
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 576px) {
+            .floating-wa-tooltip {
+                display: none;
+            }
+            .service-detail-panel {
+                padding: 1.25rem;
+            }
+            .simulasi-result-box {
+                padding: 1.5rem;
+            }
+            .nota-paper {
+                padding: 1.25rem;
+            }
+        }
+
+        /* =========================================================
+           CSS KHUSUS CETAK / PRINT NOTA
+           Hanya mencetak area #notaPrintArea secara bersih
+        ========================================================= */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #notaPrintArea, #notaPrintArea * {
+                visibility: visible;
+            }
+            #notaPrintArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .nota-table th {
+                background-color: #313c6e !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .nota-total-panel {
+                background-color: #fff8e6 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .form-control {
+                border: none !important;
+                padding-left: 0 !important;
+                background: transparent !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================
+         1. HEADER / NAVBAR
+    ====================================================== -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-os sticky-top">
+        <div class="container">
+            <a class="navbar-brand-os" href="#beranda">
+                <span class="brand-icon-box">
+                    <i class="fa-solid fa-house-chimney-crack"></i>
+                </span>
+                <div>
+                    Omah Service
+                    <div style="font-size: 0.68rem; font-weight: 500; color: var(--os-mint); letter-spacing: 0.3px;">
+                        Solusi Service Elektronik Anda
+                    </div>
+                </div>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#beranda">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#katalog">Katalog Jasa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#simulasi">Simulasi Harga</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#ketentuan">Ketentuan & Garansi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#nota">Nota <span id="navNotaCount" class="badge rounded-pill ms-1" style="background-color: var(--os-gold); color: var(--os-navy);">0</span></a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="nav-link btn-nav-wa text-center" href="#" id="navWaBtn" target="_blank">
+                            <i class="fa-brands fa-whatsapp me-1"></i> Hubungi WA
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =====================================================
+         HERO SECTION
+    ====================================================== -->
+    <header id="beranda" class="hero-section">
+        <div class="container position-relative" style="z-index: 2;">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-bolt"></i> Cepat • Profesional • Harga Bersahabat
+                    </div>
+                    <h1 class="hero-title">
+                        Servis Mudah, <span>Hidup Lebih Praktis</span> bersama Omah Service
+                    </h1>
+                    <p class="hero-subtitle">
+                        Melayani perbaikan elektronik rumah tangga, HP, laptop, komputer/PC, lampu, hingga printer. 
+                        Transparan sejak awal dengan <strong>garansi jasa 3 hari</strong> dan pilihan layanan panggilan ke lokasi Anda!
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#katalog" class="btn btn-os-mint btn-lg">
+                            <i class="fa-solid fa-grid-2 me-2"></i>Lihat Katalog Jasa
+                        </a>
+                        <a href="#simulasi" class="btn btn-os-outline-light btn-lg">
+                            <i class="fa-solid fa-calculator me-2"></i>Simulasi Harga
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Highlight Keunggulan -->
+                <div class="col-lg-5">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="hero-feature-card">
+                                <div class="hero-feature-icon">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+                                <h6 class="fw-bold mb-1">Proses Cepat</h6>
+                                <p class="small mb-0 opacity-75">Penanganan sigap & tepat sasaran.</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="hero-feature-card">
+                                <div class="hero-feature-icon" style="background-color: var(--os-gold);">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <h6 class="fw-bold mb-1">Garansi 3 Hari</h6>
+                                <p class="small mb-0 opacity-75">Jaminan jasa servis 3 hari penuh.</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="hero-feature-card">
+                                <div class="hero-feature-icon">
+                                    <i class="fa-solid fa-tags"></i>
+                                </div>
+                                <h6 class="fw-bold mb-1">Harga Transparan</h6>
+                                <p class="small mb-0 opacity-75">Disepakati dulu sebelum pengerjaan.</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="hero-feature-card">
+                                <div class="hero-feature-icon" style="background-color: var(--os-gold);">
+                                    <i class="fa-solid fa-motorcycle"></i>
+                                </div>
+                                <h6 class="fw-bold mb-1">Service Panggilan</h6>
+                                <p class="small mb-0 opacity-75">Bisa ke lokasi (+Rp 10.000/km).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Strip Informasi Penting -->
+    <div class="info-strip">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-center align-items-center gap-3 text-center">
+                <span><i class="fa-solid fa-circle-check me-1"></i> Garansi Jasa <strong>3 Hari</strong></span>
+                <span class="d-none d-sm-inline">•</span>
+                <span><i class="fa-solid fa-screwdriver-wrench me-1"></i> Sparepart <strong>tidak termasuk</strong> dalam fee jasa</span>
+                <span class="d-none d-sm-inline">•</span>
+                <span><i class="fa-solid fa-location-dot me-1"></i> Panggilan ke lokasi: <strong>Rp 10.000 / km</strong></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         2. KATALOG LAYANAN INTERAKTIF
+         (Sebelum ditekan hanya kategori, setelah ditekan tampil detail)
+    ====================================================== -->
+    <section id="katalog" class="section-padding bg-cream-soft">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-label">Katalog Layanan</span>
+                <h2 class="section-title">Pilih Kategori Service Anda</h2>
+                <p class="section-desc">
+                    Klik salah satu kategori di bawah ini untuk melihat daftar lengkap jenis service beserta estimasi fee jasa dan tombol pesan langsung via WhatsApp.
+                </p>
+            </div>
+
+            <!-- Grid 6 Card Kategori (Tampil Awal) -->
+            <div id="categoryGrid" class="row g-4">
+                <!-- Di-render otomatis via JavaScript -->
+            </div>
+
+            <!-- Panel Detail Layanan (Terbuka dinamis saat kategori diklik) -->
+            <div id="serviceDetailContainer" class="mt-4 d-none">
+                <div class="service-detail-panel">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3 mb-4 border-bottom">
+                        <div class="d-flex align-items-center gap-3">
+                            <div id="detailIcon" class="cat-icon-circle mb-0" style="width: 54px; height: 54px; font-size: 1.4rem;"></div>
+                            <div>
+                                <span class="badge rounded-pill mb-1" style="background-color: var(--os-mint); color: var(--os-navy);">Daftar Layanan</span>
+                                <h3 id="detailTitle" class="fw-bold mb-0" style="color: var(--os-navy);"></h3>
+                            </div>
+                        </div>
+                        <button type="button" id="backToCategoriesBtn" class="btn btn-os-primary">
+                            <i class="fa-solid fa-arrow-left me-2"></i>Kembali ke Semua Kategori
+                        </button>
+                    </div>
+
+                    <!-- Catatan Sparepart & Panggilan -->
+                    <div class="alert d-flex align-items-start gap-2 mb-3" style="background-color: var(--os-cream); border: 1px solid var(--os-gold); color: var(--os-navy); border-radius: 12px;">
+                        <i class="fa-solid fa-circle-info mt-1"></i>
+                        <div class="small">
+                            <strong>Catatan:</strong> Fee di bawah adalah <strong>biaya jasa saja</strong> (belum termasuk harga sparepart jika ada penggantian komponen). 
+                            Jika Anda meminta teknisi datang ke lokasi, akan ada fee transport tambahan sebesar <strong>Rp 10.000/km</strong>. Semua layanan dilengkapi <strong>garansi jasa 3 hari</strong>.
+                        </div>
+                    </div>
+
+                    <!-- Kolom Pencarian (Search) Jenis Service -->
+                    <div class="row g-2 align-items-center mb-4">
+                        <div class="col-md-8">
+                            <div class="search-service-wrapper">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="serviceSearchInput" class="form-control search-service-input" placeholder="Cari jenis service di kategori ini (misal: LCD, kipas, Windows, cleaning)...">
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <span id="searchResultCount" class="small fw-semibold text-muted">Menampilkan semua layanan</span>
+                        </div>
+                    </div>
+
+                    <!-- Grid Card Jenis Service -->
+                    <div id="serviceList" class="row g-3">
+                        <!-- Di-render otomatis via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         3. FITUR SIMULASI HARGA PANGGILAN KE LOKASI
+    ====================================================== -->
+    <section id="simulasi" class="section-padding bg-cream">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-label">Kalkulator Estimasi</span>
+                <h2 class="section-title">Simulasi Harga Service & Panggilan</h2>
+                <p class="section-desc">
+                    Hitung perkiraan biaya jasa servis ditambah biaya transport apabila Anda membutuhkan layanan panggilan teknisi ke lokasi (Rp 10.000/km).
+                </p>
+            </div>
+
+            <div class="simulasi-card">
+                <div class="row g-0">
+                    <!-- Kolom Input -->
+                    <div class="col-lg-7 p-4 p-md-5">
+                        <h5 class="fw-bold mb-4" style="color: var(--os-navy);">
+                            <i class="fa-solid fa-sliders me-2" style="color: var(--os-mint-dark);"></i>Atur Detail Service
+                        </h5>
+
+                        <div class="mb-3">
+                            <label for="simKategori" class="form-label fw-semibold" style="color: var(--os-navy);">1. Pilih Kategori Service</label>
+                            <select id="simKategori" class="form-select form-select-lg rounded-3">
+                                <!-- Diisi JS -->
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="simService" class="form-label fw-semibold" style="color: var(--os-navy);">2. Pilih Jenis Service</label>
+                            <select id="simService" class="form-select form-select-lg rounded-3">
+                                <!-- Diisi JS -->
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold d-block" style="color: var(--os-navy);">3. Metode Layanan</label>
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <div class="option-card selected" id="optPanggil" data-mode="panggil">
+                                        <div class="form-check mb-0">
+                                            <input class="form-check-input" type="radio" name="metodeLayanan" id="radioPanggil" value="panggil" checked>
+                                            <label class="form-check-label fw-bold w-100" for="radioPanggil" style="color: var(--os-navy); cursor: pointer;">
+                                                Panggil ke Lokasi
+                                                <div class="small fw-normal text-muted">+Rp 10.000 / km</div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="option-card" id="optDatang" data-mode="datang">
+                                        <div class="form-check mb-0">
+                                            <input class="form-check-input" type="radio" name="metodeLayanan" id="radioDatang" value="datang">
+                                            <label class="form-check-label fw-bold w-100" for="radioDatang" style="color: var(--os-navy); cursor: pointer;">
+                                                Bawa ke Omah Service
+                                                <div class="small fw-normal text-success">Gratis Transport</div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Input Jarak (Hanya aktif jika Panggil ke Lokasi) -->
+                        <div id="jarakWrapper" class="mb-2">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label for="simJarakInput" class="form-label fw-semibold mb-0" style="color: var(--os-navy);">
+                                    4. Perkiraan Jarak Lokasi (km)
+                                </label>
+                                <span class="badge rounded-pill" style="background-color: var(--os-gold); color: var(--os-navy);">
+                                    Tarif: Rp 10.000 / km
+                                </span>
+                            </div>
+                            <div class="row g-3 align-items-center">
+                                <div class="col-8 col-sm-9">
+                                    <input type="range" class="form-range" id="simJarakRange" min="1" max="30" step="1" value="3">
+                                </div>
+                                <div class="col-4 col-sm-3">
+                                    <div class="input-group">
+                                        <input type="number" id="simJarakInput" class="form-control fw-bold text-center" min="0" max="100" value="3">
+                                        <span class="input-group-text">km</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Hasil Kalkulasi -->
+                    <div class="col-lg-5">
+                        <div class="simulasi-result-box">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="fw-bold mb-0" style="color: var(--os-gold);">
+                                        <i class="fa-solid fa-receipt me-2"></i>Ringkasan Estimasi
+                                    </h5>
+                                    <span class="badge" style="background-color: var(--os-mint); color: var(--os-navy);">Real-time</span>
+                                </div>
+
+                                <div class="result-line">
+                                    <span class="opacity-75">Kategori</span>
+                                    <span id="resKategori" class="fw-semibold text-end ms-2">-</span>
+                                </div>
+                                <div class="result-line">
+                                    <span class="opacity-75">Jenis Service</span>
+                                    <span id="resService" class="fw-semibold text-end ms-2">-</span>
+                                </div>
+                                <div class="result-line">
+                                    <span class="opacity-75">Estimasi Fee Jasa</span>
+                                    <span id="resFeeJasa" class="fw-bold text-end ms-2" style="color: var(--os-mint);">-</span>
+                                </div>
+                                <div class="result-line">
+                                    <span class="opacity-75" id="resLabelTransport">Biaya Panggilan (3 km)</span>
+                                    <span id="resTransport" class="fw-bold text-end ms-2">Rp 30.000</span>
+                                </div>
+
+                                <div class="result-total-box">
+                                    <div class="small opacity-75 mb-1">Estimasi Total (Jasa + Transport)</div>
+                                    <div id="resTotal" class="fw-bolder fs-3" style="color: var(--os-gold);">-</div>
+                                </div>
+
+                                <div class="mt-3 p-2 px-3 rounded-3 small" style="background-color: rgba(255, 255, 255, 0.1); border-left: 3px solid var(--os-gold);">
+                                    <i class="fa-solid fa-triangle-exclamation me-1" style="color: var(--os-gold);"></i>
+                                    <strong>Penting:</strong> Harga belum termasuk biaya <strong>sparepart</strong> jika ada pergantian komponen. Garansi jasa <strong>3 hari</strong>.
+                                </div>
+                            </div>
+
+                            <div class="mt-4">
+                                <button type="button" id="btnKirimSimulasiWa" class="btn btn-os-mint w-100 btn-lg">
+                                    <i class="fa-brands fa-whatsapp me-2"></i>Kirim Simulasi ke WhatsApp
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         4. BAGIAN KETENTUAN & GARANSI
+    ====================================================== -->
+    <section id="ketentuan" class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-label">Transparan & Terpercaya</span>
+                <h2 class="section-title">Ketentuan Layanan & Garansi</h2>
+                <p class="section-desc">
+                    Kami mengutamakan kejelasan biaya dan kenyamanan Anda sebelum serta sesudah pengerjaan servis.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="ketentuan-card highlight">
+                        <div class="fs-2 mb-2" style="color: var(--os-navy);">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2" style="color: var(--os-navy);">Garansi Jasa 3 Hari</h5>
+                        <p class="mb-0 small">
+                            Setiap pengerjaan servis di Omah Service dilindungi <strong>garansi jasa selama 3 hari</strong> setelah pengerjaan selesai (sesuai ketentuan kerusakan yang sama).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="ketentuan-card">
+                        <div class="fs-2 mb-2" style="color: var(--os-navy);">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2" style="color: var(--os-navy);">Pengecekan Awal Gratis</h5>
+                        <p class="mb-0 small text-muted">
+                            Untuk kerusakan ringan, pengecekan awal dapat dilakukan secara <strong>Gratis</strong> agar Anda mengetahui sumber masalahnya terlebih dahulu.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="ketentuan-card">
+                        <div class="fs-2 mb-2" style="color: var(--os-navy);">
+                            <i class="fa-solid fa-gears"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2" style="color: var(--os-navy);">Sparepart Terpisah dari Jasa</h5>
+                        <p class="mb-0 small text-muted">
+                            Harga yang tercantum di katalog adalah <strong>fee jasa pengerjaan saja</strong>. Biaya sparepart berbeda dan akan diinformasikan secara transparan jika perlu penggantian.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-6">
+                    <div class="ketentuan-card">
+                        <div class="fs-2 mb-2" style="color: var(--os-navy);">
+                            <i class="fa-solid fa-handshake"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2" style="color: var(--os-navy);">Persetujuan Harga Sebelum Pengerjaan</h5>
+                        <p class="mb-0 small text-muted">
+                            Harga final akan selalu disampaikan dan disetujui oleh konsumen terlebih dahulu sebelum teknisi mulai melakukan pengerjaan atau penggantian komponen.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-6">
+                    <div class="ketentuan-card">
+                        <div class="fs-2 mb-2" style="color: var(--os-navy);">
+                            <i class="fa-solid fa-route"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2" style="color: var(--os-navy);">Fee Tambahan Panggilan Lokasi</h5>
+                        <p class="mb-0 small text-muted">
+                            Apabila konsumen meminta teknisi datang langsung ke rumah/lokasi, akan dikenakan biaya transport tambahan sebesar <strong>Rp 10.000 per km</strong> (berbeda dari biaya jasa & sparepart).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         4B. BAGIAN NOTA / ESTIMASI SERVICE & CETAK PRINT
+    ====================================================== -->
+    <section id="nota" class="section-padding bg-cream-soft">
+        <div class="container">
+            <div class="text-center mb-5 no-print">
+                <span class="section-label">Nota Digital</span>
+                <h2 class="section-title">Nota / Estimasi Service</h2>
+                <p class="section-desc">
+                    Tambahkan layanan dari katalog ke nota ini, lengkapi data pelanggan & jarak panggilan, lalu cetak (print) sebagai struk/invoice atau kirim langsung ke WhatsApp.
+                </p>
+            </div>
+
+            <div id="notaPrintArea" class="nota-paper">
+                <!-- Header Nota / Invoice -->
+                <div class="nota-header d-flex flex-wrap justify-content-between align-items-start gap-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="brand-icon-box" style="width: 48px; height: 48px; font-size: 1.35rem;">
+                            <i class="fa-solid fa-house-chimney-crack"></i>
+                        </span>
+                        <div>
+                            <h3 class="fw-extrabold mb-0" style="color: var(--os-navy);">Omah Service</h3>
+                            <div class="small text-muted">Solusi Service Elektronik Anda • Cepat & Profesional</div>
+                        </div>
+                    </div>
+                    <div class="text-md-end small">
+                        <div class="fw-bold" style="color: var(--os-navy);">NOTA ESTIMASI SERVICE</div>
+                        <div id="notaTanggal" class="text-muted">Tanggal: -</div>
+                        <div id="notaKode" class="fw-semibold" style="color: var(--os-mint-dark);">No: OS-0001</div>
+                    </div>
+                </div>
+
+                <!-- Data Pelanggan -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <label for="notaNama" class="form-label small fw-bold mb-1" style="color: var(--os-navy);">Nama Pelanggan</label>
+                        <input type="text" id="notaNama" class="form-control form-control-sm" placeholder="Contoh: Budi Santoso">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="notaHp" class="form-label small fw-bold mb-1" style="color: var(--os-navy);">No. HP / WhatsApp</label>
+                        <input type="text" id="notaHp" class="form-control form-control-sm" placeholder="Contoh: 0812xxxx">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="notaAlamat" class="form-label small fw-bold mb-1" style="color: var(--os-navy);">Alamat / Lokasi</label>
+                        <input type="text" id="notaAlamat" class="form-control form-control-sm" placeholder="Contoh: Jl. Merdeka No. 10">
+                    </div>
+                </div>
+
+                <!-- Tabel Item Nota -->
+                <div class="table-responsive mb-4">
+                    <table class="table table-bordered align-middle nota-table mb-0">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px;" class="text-center">No</th>
+                                <th>Kategori & Jenis Service</th>
+                                <th class="text-end" style="width: 190px;">Estimasi Fee Jasa</th>
+                                <th class="text-center" style="width: 120px;">Jumlah</th>
+                                <th class="text-end" style="width: 190px;">Subtotal</th>
+                                <th class="text-center no-print" style="width: 65px;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="notaItemsBody">
+                            <!-- Di-render via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pengaturan Tambahan & Ringkasan Total -->
+                <div class="row g-4 align-items-start">
+                    <div class="col-lg-6">
+                        <div class="p-3 rounded-3 mb-3" style="background-color: #f8faff; border: 1px solid rgba(49,60,110,0.1);">
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <label for="notaJarak" class="form-label small fw-bold mb-1" style="color: var(--os-navy);">
+                                        Jarak Panggilan (km)
+                                    </label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="number" id="notaJarak" class="form-control fw-bold" min="0" value="0">
+                                        <span class="input-group-text">km</span>
+                                    </div>
+                                    <div class="form-text small">Rp 10.000 / km (0 = datang sendiri)</div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="notaSparepart" class="form-label small fw-bold mb-1" style="color: var(--os-navy);">
+                                        Biaya Sparepart (Opsional)
+                                    </label>
+                                    <div class="input-group input-group-sm">
+                                        <span class="input-group-text">Rp</span>
+                                        <input type="number" id="notaSparepart" class="form-control fw-bold" min="0" step="1000" value="0">
+                                    </div>
+                                    <div class="form-text small">Terpisah dari fee jasa</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="small p-3 rounded-3" style="background-color: var(--os-cream); border-left: 4px solid var(--os-navy); color: var(--os-navy);">
+                            <strong>Ketentuan & Garansi:</strong><br>
+                            • Garansi jasa servis <strong>3 hari</strong> untuk keluhan yang sama.<br>
+                            • Sparepart terpisah dari biaya jasa pengerjaan.<br>
+                            • Harga final disepakati bersama sebelum pengerjaan.
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="nota-total-panel">
+                            <div class="d-flex justify-content-between small mb-2">
+                                <span class="text-muted">Total Estimasi Fee Jasa</span>
+                                <span id="notaSubJasa" class="fw-bold" style="color: var(--os-navy);">Rp 0</span>
+                            </div>
+                            <div class="d-flex justify-content-between small mb-2">
+                                <span class="text-muted" id="notaTransportLabel">Biaya Panggilan (0 km × Rp 10.000)</span>
+                                <span id="notaSubTransport" class="fw-bold" style="color: var(--os-navy);">Rp 0</span>
+                            </div>
+                            <div class="d-flex justify-content-between small pb-2 mb-2 border-bottom">
+                                <span class="text-muted">Biaya Sparepart Tambahan</span>
+                                <span id="notaSubSparepart" class="fw-bold" style="color: var(--os-navy);">Rp 0</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold" style="color: var(--os-navy);">Total Estimasi</span>
+                                <span id="notaGrandTotal" class="fs-4 fw-extrabold" style="color: var(--os-navy);">Rp 0</span>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Aksi Nota (Disembunyikan saat Print) -->
+                        <div class="d-flex flex-wrap gap-2 mt-3 no-print">
+                            <button type="button" id="btnPrintNota" class="btn btn-os-primary flex-grow-1">
+                                <i class="fa-solid fa-print me-2"></i>Cetak / Print Nota
+                            </button>
+                            <button type="button" id="btnKirimNotaWa" class="btn btn-wa-item py-2 px-3 flex-grow-1">
+                                <i class="fa-brands fa-whatsapp me-2"></i>Kirim Nota ke WA
+                            </button>
+                            <button type="button" id="btnKosongkanNota" class="btn btn-outline-danger rounded-3" title="Kosongkan Nota">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         5. FOOTER
+    ====================================================== -->
+    <footer>
+        <div class="container">
+            <div class="row g-4 align-items-center pb-4 border-bottom border-light border-opacity-25">
+                <div class="col-lg-6">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <span class="brand-icon-box">
+                            <i class="fa-solid fa-house-chimney-crack"></i>
+                        </span>
+                        <div>
+                            <h4 class="fw-bold text-white mb-0">Omah Service</h4>
+                            <small style="color: var(--os-mint);">Servis Mudah, Hidup Lebih Praktis</small>
+                        </div>
+                    </div>
+                    <p class="small mb-0 opacity-75 mt-2" style="max-width: 480px;">
+                        Solusi servis elektronik rumah tangga, HP, laptop, PC, lampu, dan printer yang cepat, profesional, harga bersahabat, serta bergaransi jasa 3 hari.
+                    </p>
+                </div>
+                <div class="col-lg-6 text-lg-end">
+                    <a href="#" id="footerWaBtn" target="_blank" class="btn btn-os-mint btn-lg">
+                        <i class="fa-brands fa-whatsapp me-2"></i>Konsultasi via WhatsApp
+                    </a>
+                </div>
+            </div>
+            <div class="d-flex flex-wrap justify-content-between align-items-center pt-3 small opacity-75">
+                <span>&copy; 2026 Omah Service. Seluruh hak cipta dilindungi.</span>
+                <span><i class="fa-solid fa-shield-halved me-1" style="color: var(--os-gold);"></i> Garansi Jasa 3 Hari • Panggilan Rp 10.000/km</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================
+         6. FLOATING WHATSAPP ICON
+    ====================================================== -->
+    <div class="floating-wa-tooltip">Konsultasi via WA</div>
+    <a href="#" id="floatingWaBtn" class="floating-wa" target="_blank" title="Konsultasi via WA" aria-label="Konsultasi via WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Bootstrap 5 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* =========================================================
+           KONFIGURASI UTAMA (MUDAH DIGANTI)
+           Ubah nomor WA dengan format internasional tanpa '+' (contoh: 6281234567890)
+        ========================================================= */
+        const WHATSAPP_NUMBER = "6289699632705";
+        const TARIF_PER_KM = 10000;
+
+        /* =========================================================
+           DATA LENGKAP KATALOG & FEE JASA (SESUAI BROSUR)
+        ========================================================= */
+        const serviceData = [
+            {
+                id: "rumah-tangga",
+                nama: "Service Elektronik Rumah Tangga",
+                icon: "fa-solid fa-blender",
+                deskripsi: "Kipas angin, magic com, blender, setrika, mesin cuci, pompa air, dll.",
+                items: [
+                    { nama: "Service kipas angin ringan", hargaText: "Rp 35.000", min: 35000, max: 35000 },
+                    { nama: "Ganti kabel kipas angin", hargaText: "Rp 25.000 – 40.000", min: 25000, max: 40000 },
+                    { nama: "Ganti dinamo kipas angin", hargaText: "Rp 50.000 – 75.000", min: 50000, max: 75000 },
+                    { nama: "Service kipas angin mati total", hargaText: "Rp 50.000 – 100.000", min: 50000, max: 100000 },
+                    { nama: "Service magic com / rice cooker", hargaText: "Rp 40.000 – 75.000", min: 40000, max: 75000 },
+                    { nama: "Ganti elemen pemanas magic com", hargaText: "Rp 40.000 – 60.000", min: 40000, max: 60000 },
+                    { nama: "Ganti thermostat magic com", hargaText: "Rp 35.000 – 50.000", min: 35000, max: 50000 },
+                    { nama: "Service blender", hargaText: "Rp 40.000 – 75.000", min: 40000, max: 75000 },
+                    { nama: "Ganti carbon brush blender", hargaText: "Rp 30.000 – 50.000", min: 30000, max: 50000 },
+                    { nama: "Service setrika", hargaText: "Rp 35.000 – 60.000", min: 35000, max: 60000 },
+                    { nama: "Ganti kabel setrika", hargaText: "Rp 25.000 – 40.000", min: 25000, max: 40000 },
+                    { nama: "Service mesin cuci ringan", hargaText: "Rp 75.000 – 150.000", min: 75000, max: 150000 },
+                    { nama: "Service pompa air ringan", hargaText: "Rp 75.000 – 125.000", min: 75000, max: 125000 },
+                    { nama: "Service speaker aktif ringan", hargaText: "Rp 50.000 – 100.000", min: 50000, max: 100000 }
+                ]
+            },
+            {
+                id: "handphone",
+                nama: "Service Handphone (HP)",
+                icon: "fa-solid fa-mobile-screen-button",
+                deskripsi: "Flash software, ganti LCD, baterai, konektor charger, speaker, IC, dll.",
+                items: [
+                    { nama: "Pengecekan HP ringan", hargaText: "Gratis", min: 0, max: 0 },
+                    { nama: "Flash / instal ulang software", hargaText: "Rp 75.000 – 100.000", min: 75000, max: 100000 },
+                    { nama: "Reset HP / factory reset", hargaText: "Rp 35.000 – 50.000", min: 35000, max: 50000 },
+                    { nama: "Service konektor charger", hargaText: "Rp 75.000 – 125.000", min: 75000, max: 125000 },
+                    { nama: "Ganti baterai HP", hargaText: "Rp 50.000 – 100.000", min: 50000, max: 100000 },
+                    { nama: "Ganti LCD HP", hargaText: "Rp 75.000 – 150.000", min: 75000, max: 150000 },
+                    { nama: "Ganti touchscreen", hargaText: "Rp 75.000 – 125.000", min: 75000, max: 125000 },
+                    { nama: "Service tombol power / volume", hargaText: "Rp 50.000 – 100.000", min: 50000, max: 100000 },
+                    { nama: "Service speaker HP", hargaText: "Rp 50.000 – 75.000", min: 50000, max: 75000 },
+                    { nama: "Service mikrofon HP", hargaText: "Rp 50.000 – 75.000", min: 50000, max: 75000 },
+                    { nama: "Service kamera HP", hargaText: "Rp 50.000 – 100.000", min: 50000, max: 100000 },
+                    { nama: "Service HP mati total ringan", hargaText: "Rp 100.000 – 200.000", min: 100000, max: 200000 },
+                    { nama: "Service jalur / IC HP", hargaText: "Rp 150.000 – 300.000+", min: 150000, max: 300000, isPlus: true }
+                ]
+            },
+            {
+                id: "laptop",
+                nama: "Service Laptop",
+                icon: "fa-solid fa-laptop",
+                deskripsi: "Instal Windows, cleaning, upgrade RAM/SSD, keyboard, LCD, engsel, dll.",
+                items: [
+                    { nama: "Pengecekan laptop", hargaText: "Gratis", min: 0, max: 0 },
+                    { nama: "Instal ulang Windows", hargaText: "Rp 75.000 – 100.000", min: 75000, max: 100000 },
+                    { nama: "Instal driver", hargaText: "Rp 25.000 – 40.000", min: 25000, max: 40000 },
+                    { nama: "Instal aplikasi", hargaText: "Rp 10.000 – 25.000/aplikasi", min: 10000, max: 25000, suffix: "/aplikasi" },
+                    { nama: "Cleaning laptop", hargaText: "Rp 75.000 – 100.000", min: 75000, max: 100000 },
+                    { nama: "Cleaning + ganti thermal paste", hargaText: "Rp 100.000 – 150.000", min: 100000, max: 150000 },
+                    { nama: "Optimasi laptop lemot", hargaText: "Rp 50.000 – 100.000", min: 50000, max: 100000 },
+                    { nama: "Pembersihan virus", hargaText: "Rp 50.000 – 100.000", min: 50000, max: 100000 },
+                    { nama: "Upgrade RAM (jasa pasang)", hargaText: "Rp 35.000 – 50.000", min: 35000, max: 50000 },
+                    { nama: "Upgrade SSD (jasa pasang)", hargaText: "Rp 50.000 – 75.000", min: 50000, max: 75000 },
+                    { nama: "Ganti keyboard laptop", hargaText: "Rp 75.000 – 125.000", min: 75000, max: 125000 },
+                    { nama: "Ganti baterai laptop", hargaText: "Rp 50.000 – 75.000", min: 50000, max: 75000 },
+                    { nama: "Ganti LCD laptop", hargaText: "Rp 100.000 – 150.000", min: 100000, max: 150000 },
+                    { nama: "Service engsel laptop", hargaText: "Rp 100.000 – 200.000", min: 100000, max: 200000 },
+                    { nama: "Service laptop mati total", hargaText: "Rp 150.000 – 300.000", min: 150000, max: 300000 },
+                    { nama: "Service motherboard", hargaText: "Rp 200.000 – 500.000+", min: 200000, max: 500000, isPlus: true }
+                ]
+            },
+            {
+                id: "komputer-pc",
+                nama: "Service Komputer / PC",
+                icon: "fa-solid fa-desktop",
+                deskripsi: "Rakit PC standar/gaming, instal Windows, cleaning, upgrade, no display, dll.",
+                items: [
+                    { nama: "Pengecekan PC", hargaText: "Gratis", min: 0, max: 0 },
+                    { nama: "Instal ulang Windows", hargaText: "Rp 75.000 – 100.000", min: 75000, max: 100000 },
+                    { nama: "Instal aplikasi", hargaText: "Rp 10.000 – 25.000/aplikasi", min: 10000, max: 25000, suffix: "/aplikasi" },
+                    { nama: "Cleaning PC", hargaText: "Rp 50.000 – 75.000", min: 50000, max: 75000 },
+                    { nama: "Cleaning PC gaming", hargaText: "Rp 100.000 – 150.000", min: 100000, max: 150000 },
+                    { nama: "Pasang RAM", hargaText: "Rp 25.000 – 40.000", min: 25000, max: 40000 },
+                    { nama: "Pasang SSD / HDD", hargaText: "Rp 35.000 – 50.000", min: 35000, max: 50000 },
+                    { nama: "Upgrade komponen PC", hargaText: "Rp 50.000 – 100.000", min: 50000, max: 100000 },
+                    { nama: "Rakit PC standar", hargaText: "Rp 150.000 – 250.000", min: 150000, max: 250000 },
+                    { nama: "Rakit PC gaming", hargaText: "Rp 250.000 – 400.000", min: 250000, max: 400000 },
+                    { nama: "Optimasi PC lemot", hargaText: "Rp 50.000 – 100.000", min: 50000, max: 100000 },
+                    { nama: "Service PC mati total", hargaText: "Rp 100.000 – 200.000", min: 100000, max: 200000 },
+                    { nama: "Service PC no display", hargaText: "Rp 100.000 – 200.000", min: 100000, max: 200000 },
+                    { nama: "Service motherboard", hargaText: "Rp 200.000 – 400.000", min: 200000, max: 400000 }
+                ]
+            },
+            {
+                id: "lampu",
+                nama: "Service Lampu",
+                icon: "fa-solid fa-lightbulb",
+                deskripsi: "Service lampu LED kecil/besar, emergency, plafon, serta pemasangan lampu.",
+                items: [
+                    { nama: "Pengecekan lampu LED", hargaText: "Gratis", min: 0, max: 0 },
+                    { nama: "Service lampu LED kecil", hargaText: "Rp 15.000 – 25.000", min: 15000, max: 25000 },
+                    { nama: "Service lampu LED besar", hargaText: "Rp 25.000 – 40.000", min: 25000, max: 40000 },
+                    { nama: "Ganti komponen LED", hargaText: "Rp 20.000 – 35.000", min: 20000, max: 35000 },
+                    { nama: "Service driver lampu", hargaText: "Rp 25.000 – 50.000", min: 25000, max: 50000 },
+                    { nama: "Service lampu emergency", hargaText: "Rp 35.000 – 60.000", min: 35000, max: 60000 },
+                    { nama: "Ganti baterai lampu emergency", hargaText: "Rp 25.000 – 40.000", min: 25000, max: 40000 },
+                    { nama: "Service lampu plafon LED", hargaText: "Rp 35.000 – 60.000", min: 35000, max: 60000 },
+                    { nama: "Pemasangan lampu rumah", hargaText: "Rp 15.000 – 30.000/titik", min: 15000, max: 30000, suffix: "/titik" },
+                    { nama: "Pemasangan lampu gantung", hargaText: "Rp 50.000 – 100.000", min: 50000, max: 100000 }
+                ]
+            },
+            {
+                id: "printer",
+                nama: "Service Printer",
+                icon: "fa-solid fa-print",
+                deskripsi: "Cleaning head, reset printer, kertas macet, sistem infus, motherboard, dll.",
+                items: [
+                    { nama: "Pengecekan printer", hargaText: "Gratis", min: 0, max: 0 },
+                    { nama: "Cleaning printer ringan", hargaText: "Rp 35.000 – 50.000", min: 35000, max: 50000 },
+                    { nama: "Cleaning printer menyeluruh", hargaText: "Rp 75.000 – 100.000", min: 75000, max: 100000 },
+                    { nama: "Reset printer", hargaText: "Rp 35.000 – 50.000", min: 35000, max: 50000 },
+                    { nama: "Mengatasi printer error", hargaText: "Rp 50.000 – 75.000", min: 50000, max: 75000 },
+                    { nama: "Mengatasi kertas macet", hargaText: "Rp 35.000 – 50.000", min: 35000, max: 50000 },
+                    { nama: "Mengatasi hasil cetak bergaris", hargaText: "Rp 50.000 – 75.000", min: 50000, max: 75000 },
+                    { nama: "Cleaning head printer", hargaText: "Rp 50.000 – 100.000", min: 50000, max: 100000 },
+                    { nama: "Service roller printer", hargaText: "Rp 50.000 – 100.000", min: 50000, max: 100000 },
+                    { nama: "Service sistem infus tinta", hargaText: "Rp 50.000 – 100.000", min: 50000, max: 100000 },
+                    { nama: "Ganti cartridge (jasa pasang)", hargaText: "Rp 25.000 – 40.000", min: 25000, max: 40000 },
+                    { nama: "Service printer mati total", hargaText: "Rp 100.000 – 200.000", min: 100000, max: 200000 },
+                    { nama: "Service motherboard printer", hargaText: "Rp 150.000 – 300.000", min: 150000, max: 300000 }
+                ]
+            }
+        ];
+
+        /* =========================================================
+           HELPER FUNCTIONS
+        ========================================================= */
+        function formatRupiah(num) {
+            return "Rp " + Number(num).toLocaleString("id-ID");
+        }
+
+        function createWaUrl(message) {
+            return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        }
+
+        /* =========================================================
+           INISIALISASI LINK WA UMUM (Navbar, Footer, Floating)
+        ========================================================= */
+        const defaultWaMessage =
+            "Halo Omah Service! Saya ingin berkonsultasi mengenai jasa servis elektronik. Bisa dibantu informasi lebih lanjut?";
+        document.getElementById("navWaBtn").href = createWaUrl(defaultWaMessage);
+        document.getElementById("footerWaBtn").href = createWaUrl(defaultWaMessage);
+        document.getElementById("floatingWaBtn").href = createWaUrl(defaultWaMessage);
+
+        /* =========================================================
+           RENDER KATALOG 6 KATEGORI UTAMA
+        ========================================================= */
+        const categoryGrid = document.getElementById("categoryGrid");
+        const serviceDetailContainer = document.getElementById("serviceDetailContainer");
+        const detailIcon = document.getElementById("detailIcon");
+        const detailTitle = document.getElementById("detailTitle");
+        const serviceList = document.getElementById("serviceList");
+        const backToCategoriesBtn = document.getElementById("backToCategoriesBtn");
+        const serviceSearchInput = document.getElementById("serviceSearchInput");
+        const searchResultCount = document.getElementById("searchResultCount");
+
+        let activeCategory = null;
+        let notaItems = [];
+
+        function renderCategoryCards() {
+            categoryGrid.innerHTML = "";
+            serviceData.forEach((cat) => {
+                const col = document.createElement("div");
+                col.className = "col-md-6 col-lg-4";
+                col.innerHTML = `
+                    <div class="category-card" data-id="${cat.id}" role="button" tabindex="0" aria-label="Lihat layanan ${cat.nama}">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="cat-icon-circle">
+                                    <i class="${cat.icon}"></i>
+                                </div>
+                                <span class="cat-count">${cat.items.length} Layanan</span>
+                            </div>
+                            <h5 class="cat-title">${cat.nama}</h5>
+                            <p class="small text-muted mb-3">${cat.deskripsi}</p>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                            <span class="fw-bold small" style="color: var(--os-navy);">Lihat Daftar & Harga</span>
+                            <span class="rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 30px; height: 30px; background-color: var(--os-mint); color: var(--os-navy);">
+                                <i class="fa-solid fa-chevron-right small"></i>
+                            </span>
+                        </div>
+                    </div>
+                `;
+
+                const card = col.querySelector(".category-card");
+                card.addEventListener("click", () => openCategoryDetail(cat.id));
+                card.addEventListener("keypress", (e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        openCategoryDetail(cat.id);
+                    }
+                });
+
+                categoryGrid.appendChild(col);
+            });
+        }
+
+        function openCategoryDetail(catId) {
+            const cat = serviceData.find((c) => c.id === catId);
+            if (!cat) return;
+
+            activeCategory = cat;
+            serviceSearchInput.value = "";
+
+            // Update Header Detail
+            detailIcon.innerHTML = `<i class="${cat.icon}"></i>`;
+            detailTitle.textContent = cat.nama;
+
+            renderServiceGrid(cat, "");
+
+            // Sembunyikan Grid Kategori, Tampilkan Panel Detail
+            categoryGrid.classList.add("d-none");
+            serviceDetailContainer.classList.remove("d-none");
+            serviceDetailContainer.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function renderServiceGrid(cat, keyword) {
+            const query = (keyword || "").trim().toLowerCase();
+            const filtered = cat.items.filter((item) =>
+                item.nama.toLowerCase().includes(query)
+            );
+
+            searchResultCount.textContent = `Menampilkan ${filtered.length} dari ${cat.items.length} layanan`;
+            serviceList.innerHTML = "";
+
+            if (filtered.length === 0) {
+                serviceList.innerHTML = `
+                    <div class="col-12">
+                        <div class="text-center py-4 px-3 rounded-4" style="background-color: #fafbff; border: 1.5px dashed rgba(49,60,110,0.2);">
+                            <i class="fa-solid fa-magnifying-glass fa-2x mb-2 text-muted"></i>
+                            <div class="fw-bold" style="color: var(--os-navy);">Layanan tidak ditemukan</div>
+                            <div class="small text-muted">Coba gunakan kata kunci lain di kategori ${cat.nama}.</div>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach((item) => {
+                const isFree = item.min === 0 && item.max === 0;
+                const waMsg = `Halo Omah Service!\nSaya ingin memesan layanan berikut:\n• Kategori: ${cat.nama}\n• Jenis Service: ${item.nama}\n• Estimasi Fee Jasa: ${item.hargaText}\n\nApakah bisa dibantu? Saya juga ingin tanya apakah tersedia layanan panggilan ke lokasi (fee Rp 10.000/km)? Terima kasih.`;
+
+                const col = document.createElement("div");
+                col.className = "col-sm-6 col-md-4";
+                col.innerHTML = `
+                    <div class="service-grid-card">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                <span class="badge rounded-pill" style="background-color: var(--os-cream); color: var(--os-navy); font-size: 0.72rem;">
+                                    <i class="fa-solid fa-shield-halved me-1"></i>Garansi 3 Hari
+                                </span>
+                                <span class="price-badge ${isFree ? "price-badge-free" : ""}" style="font-size: 0.78rem; padding: 0.25rem 0.65rem;">
+                                    ${item.hargaText}
+                                </span>
+                            </div>
+                            <h6 class="fw-bold mb-1" style="color: var(--os-navy); line-height: 1.35;">${item.nama}</h6>
+                            <p class="small text-muted mb-3">Biaya jasa saja • Sparepart terpisah jika perlu penggantian.</p>
+                        </div>
+                        <div class="d-flex flex-column gap-2 pt-2 border-top">
+                            <button type="button" class="btn btn-add-nota w-100" data-cat="${cat.nama}" data-name="${item.nama}">
+                                <i class="fa-solid fa-plus me-1"></i>Tambah ke Nota
+                            </button>
+                            <a href="${createWaUrl(waMsg)}" target="_blank" class="btn btn-wa-item w-100 text-center">
+                                <i class="fa-brands fa-whatsapp me-1"></i>Pesan via WA
+                            </a>
+                        </div>
+                    </div>
+                `;
+
+                const addBtn = col.querySelector(".btn-add-nota");
+                addBtn.addEventListener("click", () => {
+                    addItemToNota(cat.nama, item);
+                    const originalHtml = addBtn.innerHTML;
+                    addBtn.innerHTML = `<i class="fa-solid fa-check me-1"></i>Ditambahkan!`;
+                    addBtn.style.backgroundColor = "var(--os-mint-dark)";
+                    setTimeout(() => {
+                        addBtn.innerHTML = originalHtml;
+                        addBtn.style.backgroundColor = "";
+                    }, 1200);
+                });
+
+                serviceList.appendChild(col);
+            });
+        }
+
+        serviceSearchInput.addEventListener("input", (e) => {
+            if (activeCategory) {
+                renderServiceGrid(activeCategory, e.target.value);
+            }
+        });
+
+        backToCategoriesBtn.addEventListener("click", () => {
+            serviceDetailContainer.classList.add("d-none");
+            categoryGrid.classList.remove("d-none");
+            document.getElementById("katalog").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        /* =========================================================
+           LOGIKA NOTA / ESTIMASI SERVICE & PRINT
+        ========================================================= */
+        const notaItemsBody = document.getElementById("notaItemsBody");
+        const navNotaCount = document.getElementById("navNotaCount");
+        const notaTanggal = document.getElementById("notaTanggal");
+        const notaKode = document.getElementById("notaKode");
+        const notaNama = document.getElementById("notaNama");
+        const notaHp = document.getElementById("notaHp");
+        const notaAlamat = document.getElementById("notaAlamat");
+        const notaJarak = document.getElementById("notaJarak");
+        const notaSparepart = document.getElementById("notaSparepart");
+        const notaSubJasa = document.getElementById("notaSubJasa");
+        const notaTransportLabel = document.getElementById("notaTransportLabel");
+        const notaSubTransport = document.getElementById("notaSubTransport");
+        const notaSubSparepart = document.getElementById("notaSubSparepart");
+        const notaGrandTotal = document.getElementById("notaGrandTotal");
+        const btnPrintNota = document.getElementById("btnPrintNota");
+        const btnKirimNotaWa = document.getElementById("btnKirimNotaWa");
+        const btnKosongkanNota = document.getElementById("btnKosongkanNota");
+
+        function initNotaMeta() {
+            const now = new Date();
+            notaTanggal.textContent = "Tanggal: " + now.toLocaleDateString("id-ID", {
+                day: "2-digit", month: "long", year: "numeric"
+            });
+            const randCode = String(Math.floor(1000 + Math.random() * 9000));
+            notaKode.textContent = `No: OS-${now.getFullYear()}-${randCode}`;
+        }
+
+        function formatRange(minVal, maxVal, isPlus) {
+            const plus = isPlus ? "+" : "";
+            if (minVal === 0 && maxVal === 0) return "Rp 0";
+            if (minVal === maxVal) return formatRupiah(minVal) + plus;
+            return `${formatRupiah(minVal)} – ${formatRupiah(maxVal)}${plus}`;
+        }
+
+        function addItemToNota(kategoriNama, item) {
+            const existing = notaItems.find(
+                (i) => i.kategori === kategoriNama && i.nama === item.nama
+            );
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                notaItems.push({
+                    kategori: kategoriNama,
+                    nama: item.nama,
+                    hargaText: item.hargaText,
+                    min: item.min,
+                    max: item.max,
+                    isPlus: Boolean(item.isPlus),
+                    qty: 1
+                });
+            }
+            renderNota();
+        }
+
+        function renderNota() {
+            const totalQty = notaItems.reduce((sum, i) => sum + i.qty, 0);
+            navNotaCount.textContent = totalQty;
+
+            notaItemsBody.innerHTML = "";
+            let sumMin = 0;
+            let sumMax = 0;
+            let hasPlus = false;
+
+            if (notaItems.length === 0) {
+                notaItemsBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="text-center py-4 text-muted">
+                            <i class="fa-solid fa-receipt fa-lg mb-2 d-block"></i>
+                            Belum ada layanan di nota. Klik <strong>"Tambah ke Nota"</strong> pada katalog di atas.
+                        </td>
+                    </tr>
+                `;
+            } else {
+                notaItems.forEach((item, idx) => {
+                    const subMin = item.min * item.qty;
+                    const subMax = item.max * item.qty;
+                    sumMin += subMin;
+                    sumMax += subMax;
+                    if (item.isPlus) hasPlus = true;
+
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td class="text-center fw-semibold">${idx + 1}</td>
+                        <td>
+                            <div class="fw-bold" style="color: var(--os-navy);">${item.nama}</div>
+                            <div class="small text-muted">${item.kategori}</div>
+                        </td>
+                        <td class="text-end fw-semibold">${item.hargaText}</td>
+                        <td class="text-center">
+                            <div class="input-group input-group-sm justify-content-center" style="max-width: 96px; margin: 0 auto;">
+                                <button class="btn btn-outline-secondary btn-qty-minus no-print" type="button">-</button>
+                                <input type="text" class="form-control text-center fw-bold px-1" value="${item.qty}" readonly>
+                                <button class="btn btn-outline-secondary btn-qty-plus no-print" type="button">+</button>
+                            </div>
+                        </td>
+                        <td class="text-end fw-bold" style="color: var(--os-navy);">${formatRange(subMin, subMax, item.isPlus)}</td>
+                        <td class="text-center no-print">
+                            <button type="button" class="btn btn-sm btn-outline-danger btn-remove-nota" title="Hapus">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </td>
+                    `;
+
+                    tr.querySelector(".btn-qty-minus").addEventListener("click", () => {
+                        if (item.qty > 1) {
+                            item.qty -= 1;
+                        } else {
+                            notaItems.splice(idx, 1);
+                        }
+                        renderNota();
+                    });
+                    tr.querySelector(".btn-qty-plus").addEventListener("click", () => {
+                        item.qty += 1;
+                        renderNota();
+                    });
+                    tr.querySelector(".btn-remove-nota").addEventListener("click", () => {
+                        notaItems.splice(idx, 1);
+                        renderNota();
+                    });
+
+                    notaItemsBody.appendChild(tr);
+                });
+            }
+
+            const jarak = Math.max(0, parseFloat(notaJarak.value) || 0);
+            const biayaTransport = jarak * TARIF_PER_KM;
+            const biayaSparepart = Math.max(0, parseFloat(notaSparepart.value) || 0);
+
+            const grandMin = sumMin + biayaTransport + biayaSparepart;
+            const grandMax = sumMax + biayaTransport + biayaSparepart;
+
+            notaSubJasa.textContent = formatRange(sumMin, sumMax, hasPlus);
+            notaTransportLabel.textContent = `Biaya Panggilan (${jarak} km × Rp 10.000)`;
+            notaSubTransport.textContent = formatRupiah(biayaTransport);
+            notaSubSparepart.textContent = formatRupiah(biayaSparepart);
+            notaGrandTotal.textContent = formatRange(grandMin, grandMax, hasPlus);
+        }
+
+        notaJarak.addEventListener("input", renderNota);
+        notaSparepart.addEventListener("input", renderNota);
+
+        btnPrintNota.addEventListener("click", () => {
+            window.print();
+        });
+
+        btnKosongkanNota.addEventListener("click", () => {
+            notaItems = [];
+            notaJarak.value = 0;
+            notaSparepart.value = 0;
+            renderNota();
+        });
+
+        btnKirimNotaWa.addEventListener("click", () => {
+            const nama = notaNama.value.trim() || "-";
+            const hp = notaHp.value.trim() || "-";
+            const alamat = notaAlamat.value.trim() || "-";
+            const jarak = Math.max(0, parseFloat(notaJarak.value) || 0);
+            const biayaTransport = jarak * TARIF_PER_KM;
+            const biayaSparepart = Math.max(0, parseFloat(notaSparepart.value) || 0);
+
+            let listText = notaItems.length === 0
+                ? "- (Belum ada item dipilih)"
+                : notaItems.map((i, idx) => `${idx + 1}. ${i.nama} (${i.qty}x) — ${i.hargaText}`).join("\n");
+
+            const msg =
+                `Halo Omah Service!\n` +
+                `Berikut *${notaKode.textContent}* saya:\n` +
+                `• Nama: ${nama}\n` +
+                `• No. HP: ${hp}\n` +
+                `• Alamat: ${alamat}\n\n` +
+                `*Daftar Service:*\n${listText}\n\n` +
+                `• Total Fee Jasa: ${notaSubJasa.textContent}\n` +
+                `• Biaya Panggilan (${jarak} km): ${formatRupiah(biayaTransport)}\n` +
+                `• Biaya Sparepart: ${formatRupiah(biayaSparepart)}\n` +
+                `• *Total Estimasi: ${notaGrandTotal.textContent}*\n\n` +
+                `Mohon konfirmasi jadwal pengerjaan. Garansi jasa 3 hari. Terima kasih!`;
+
+            window.open(createWaUrl(msg), "_blank");
+        });
+
+        /* =========================================================
+           LOGIKA SIMULASI HARGA PANGGILAN (Rp 10.000 / km)
+        ========================================================= */
+        const simKategori = document.getElementById("simKategori");
+        const simService = document.getElementById("simService");
+        const simJarakRange = document.getElementById("simJarakRange");
+        const simJarakInput = document.getElementById("simJarakInput");
+        const jarakWrapper = document.getElementById("jarakWrapper");
+        const optPanggil = document.getElementById("optPanggil");
+        const optDatang = document.getElementById("optDatang");
+        const radioPanggil = document.getElementById("radioPanggil");
+        const radioDatang = document.getElementById("radioDatang");
+
+        const resKategori = document.getElementById("resKategori");
+        const resService = document.getElementById("resService");
+        const resFeeJasa = document.getElementById("resFeeJasa");
+        const resLabelTransport = document.getElementById("resLabelTransport");
+        const resTransport = document.getElementById("resTransport");
+        const resTotal = document.getElementById("resTotal");
+        const btnKirimSimulasiWa = document.getElementById("btnKirimSimulasiWa");
+
+        let currentSimMessage = "";
+
+        function populateSimKategori() {
+            simKategori.innerHTML = "";
+            serviceData.forEach((cat, idx) => {
+                const opt = document.createElement("option");
+                opt.value = idx;
+                opt.textContent = cat.nama;
+                simKategori.appendChild(opt);
+            });
+            populateSimService();
+        }
+
+        function populateSimService() {
+            const catIndex = parseInt(simKategori.value, 10) || 0;
+            const cat = serviceData[catIndex];
+            simService.innerHTML = "";
+            cat.items.forEach((item, idx) => {
+                const opt = document.createElement("option");
+                opt.value = idx;
+                opt.textContent = `${item.nama} (${item.hargaText})`;
+                simService.appendChild(opt);
+            });
+            updateSimulasi();
+        }
+
+        function updateSimulasi() {
+            const catIndex = parseInt(simKategori.value, 10) || 0;
+            const srvIndex = parseInt(simService.value, 10) || 0;
+            const cat = serviceData[catIndex];
+            const item = cat.items[srvIndex];
+
+            const isPanggil = radioPanggil.checked;
+            let jarak = parseFloat(simJarakInput.value);
+            if (isNaN(jarak) || jarak < 0) jarak = 0;
+
+            const biayaTransport = isPanggil ? jarak * TARIF_PER_KM : 0;
+            const totalMin = item.min + biayaTransport;
+            const totalMax = item.max + biayaTransport;
+            const plusSign = item.isPlus ? "+" : "";
+
+            let totalText = "";
+            if (totalMin === 0 && totalMax === 0) {
+                totalText = "Gratis";
+            } else if (totalMin === totalMax) {
+                totalText = formatRupiah(totalMin) + plusSign;
+            } else {
+                totalText = `${formatRupiah(totalMin)} – ${formatRupiah(totalMax)}${plusSign}`;
+            }
+
+            // Update UI Ringkasan
+            resKategori.textContent = cat.nama;
+            resService.textContent = item.nama;
+            resFeeJasa.textContent = item.hargaText;
+
+            if (isPanggil) {
+                jarakWrapper.classList.remove("d-none");
+                resLabelTransport.textContent = `Biaya Panggilan (${jarak} km × Rp 10.000)`;
+                resTransport.textContent = formatRupiah(biayaTransport);
+            } else {
+                jarakWrapper.classList.add("d-none");
+                resLabelTransport.textContent = "Biaya Transport (Bawa ke Lokasi)";
+                resTransport.textContent = "Gratis (Rp 0)";
+            }
+
+            resTotal.textContent = totalText;
+
+            // Siapkan pesan WA hasil simulasi
+            currentSimMessage =
+                `Halo Omah Service!\n` +
+                `Saya sudah mencoba simulasi harga di website dengan detail berikut:\n` +
+                `• Kategori: ${cat.nama}\n` +
+                `• Jenis Service: ${item.nama}\n` +
+                `• Metode: ${isPanggil ? "Panggil teknisi ke lokasi" : "Bawa ke tempat Omah Service"}\n` +
+                `• Estimasi Fee Jasa: ${item.hargaText}\n` +
+                (isPanggil
+                    ? `• Perkiraan Jarak: ${jarak} km (Biaya Transport: ${formatRupiah(biayaTransport)})\n`
+                    : `• Biaya Transport: Gratis\n`) +
+                `• Estimasi Total (Jasa + Transport): ${totalText}\n\n` +
+                `*Catatan: Harga belum termasuk sparepart jika ada penggantian komponen.*\n` +
+                `Mohon konfirmasi jadwal dan ketersediaan teknisi ya. Terima kasih!`;
+        }
+
+        // Event Listeners Simulasi
+        simKategori.addEventListener("change", populateSimService);
+        simService.addEventListener("change", updateSimulasi);
+
+        simJarakRange.addEventListener("input", () => {
+            simJarakInput.value = simJarakRange.value;
+            updateSimulasi();
+        });
+
+        simJarakInput.addEventListener("input", () => {
+            let val = parseInt(simJarakInput.value, 10);
+            if (!isNaN(val) && val >= 1 && val <= 30) {
+                simJarakRange.value = val;
+            }
+            updateSimulasi();
+        });
+
+        function setMetode(mode) {
+            if (mode === "panggil") {
+                radioPanggil.checked = true;
+                optPanggil.classList.add("selected");
+                optDatang.classList.remove("selected");
+            } else {
+                radioDatang.checked = true;
+                optDatang.classList.add("selected");
+                optPanggil.classList.remove("selected");
+            }
+            updateSimulasi();
+        }
+
+        optPanggil.addEventListener("click", () => setMetode("panggil"));
+        optDatang.addEventListener("click", () => setMetode("datang"));
+
+        btnKirimSimulasiWa.addEventListener("click", () => {
+            window.open(createWaUrl(currentSimMessage), "_blank");
+        });
+
+        // Jalankan saat halaman siap
+        document.addEventListener("DOMContentLoaded", () => {
+            renderCategoryCards();
+            populateSimKategori();
+            initNotaMeta();
+            renderNota();
+        });
+    </script>
+</body>
+</html>
